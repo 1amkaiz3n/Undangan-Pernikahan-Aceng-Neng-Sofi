@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Undangan Pernikahan Aceng SR &amp; Neng Sofi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.6.0/confetti.browser.min.js"></script>
+<style>
+/* ====== TEMA COKLAT SUSU (TERANG & LEMBUT) ====== */
+:root{
+  --milk:#f5e9d8;        /* coklat susu terang / krem */
+  --milk-2:#ecd9c3;      /* krem sedikit gelap */
+  --latte:#d6b89a;       /* latte / caramel muda */
+  --coffee:#a67c52;      /* cokelat kopi susu */
+  --choco:#6b4a2e;       /* cokelat susu (sedang, bukan gelap) */
+  --choco-text:#4a3422;  /* cokelat tua untuk teks */
+  --soft:#5a4230;        /* teks sekunder */
+  --white:#fffaf2;       /* putih susu */
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{max-width:100%;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--milk);color:var(--choco-text);font-family:'Jost',system-ui,sans-serif;font-weight:400;line-height:1.65}
+
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.script{font-family:'Great Vibes','Snell Roundhand',cursive;font-weight:400;line-height:1.3}
+.names{font-family:'Great Vibes','Snell Roundhand',cursive;font-weight:400;line-height:1.15;color:var(--choco-text);text-shadow:0 2px 18px rgba(166,124,82,.25)}
+.names-lg{font-size:clamp(3rem,14vw,4.4rem)}
+.names-md{font-size:clamp(2.6rem,11vw,3.4rem)}
+.amp{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;color:var(--coffee);font-size:clamp(2rem,9vw,3rem);line-height:1;display:block;margin:.15rem 0}
+
+/* Teks script responsif */
+.script-title{font-family:'Great Vibes','Snell Roundhand',cursive;font-weight:400;line-height:1.25;color:var(--coffee);
+  font-size:clamp(1.9rem,7.5vw,3.25rem);letter-spacing:.01em;white-space:nowrap;max-width:100%;display:block;
+  text-align:center;overflow:hidden;text-overflow:ellipsis}
+.script-title-sm{font-size:clamp(1.75rem,6.5vw,2.75rem)}
+@media (max-width:380px){
+  .script-title{font-size:clamp(1.6rem,7vw,2.2rem)}
+  .script-title-sm{font-size:clamp(1.5rem,6.2vw,1.9rem)}
+}
+
+/* ====== SAMPUL ====== */
+#cover{--u:min(1vw,.56svh);height:100vh;height:100svh;touch-action:none;overscroll-behavior:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.cv-scroll{position:relative;z-index:2;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cv-in{width:min(96%,calc(var(--u)*96));display:flex;flex-direction:column;align-items:center;
+  gap:calc(var(--u)*4.2);padding-bottom:calc(var(--u)*6)}
+.cv-title{font-family:'Cinzel',Georgia,serif;font-weight:600;text-transform:uppercase;color:var(--coffee);font-size:calc(var(--u)*9.5);letter-spacing:.2em;margin-right:-.2em;line-height:1.1;text-shadow:0 2px 14px rgba(255,255,255,.4)}
+.cv-bism{font-family:'Amiri','Traditional Arabic',serif;font-size:calc(var(--u)*6.5);line-height:1.6;color:var(--choco-text)}
+.cv-text{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:calc(var(--u)*3.35);line-height:1.55;color:var(--soft);
+  width:100%;max-width:100%;text-wrap:balance;letter-spacing:.005em}
+.cv-names{font-family:'Great Vibes','Snell Roundhand',cursive;font-weight:400;font-size:calc(var(--u)*13);line-height:1.2;color:var(--choco-text);white-space:nowrap;text-shadow:0 2px 18px rgba(166,124,82,.3)}
+.cv-names i{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:.5em;color:var(--coffee);padding:0 .18em;vertical-align:.12em}
+.cv-label{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:calc(var(--u)*4.2);color:var(--soft);line-height:1.3}
+.cv-date{font-family:'Cinzel',Georgia,serif;font-weight:500;font-size:calc(var(--u)*5.6);letter-spacing:.12em;color:var(--choco-text);padding:calc(var(--u)*1.6) calc(var(--u)*4);border-top:1px solid var(--coffee);border-bottom:1px solid var(--coffee);line-height:1.2;white-space:nowrap}
+.cv-day{font-family:'Cinzel',Georgia,serif;font-weight:500;font-size:calc(var(--u)*4);letter-spacing:.35em;margin-right:-.35em;text-transform:uppercase;color:var(--coffee);line-height:1.2}
+.cv-guest{font-size:calc(var(--u)*3.3);color:var(--soft);line-height:1.35}
+.cv-guest b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:calc(var(--u)*5.6);color:var(--choco-text);margin-top:calc(var(--u)*.8)}
+#cover .btn{font-size:calc(var(--u)*3.8);padding:calc(var(--u)*2.6) calc(var(--u)*7);gap:calc(var(--u)*1.6)}
+#cover .btn svg{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4)}
+#cover .orn{margin:0;gap:calc(var(--u)*2.4)}
+#cover .orn:before,#cover .orn:after{width:calc(var(--u)*10)}
+#cover .orn svg{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4)}
+
+/* Aksen bunga di sampul */
+.cv-floral{position:absolute;pointer-events:none;z-index:0;color:var(--coffee);opacity:.18}
+.cv-floral-tl{top:-6%;left:-8%;width:min(55vw,340px);height:auto}
+.cv-floral-br{bottom:-6%;right:-8%;width:min(55vw,340px);height:auto;transform:rotate(180deg)}
+.cv-floral-tr{top:-4%;right:-6%;width:min(38vw,220px);height:auto;transform:scaleX(-1);opacity:.12}
+.cv-floral-bl{bottom:-4%;left:-6%;width:min(38vw,220px);height:auto;transform:scaleY(-1);opacity:.12}
+
+.orn{display:flex;align-items:center;justify-content:center;gap:.8rem;color:var(--coffee);margin:1rem auto}
+.orn:before,.orn:after{content:"";height:1px;width:3.2rem;background:linear-gradient(90deg,transparent,var(--coffee))}
+.orn:after{transform:scaleX(-1)}
+
+.sec{padding:3.5rem 1.5rem;max-width:34rem;margin:0 auto;text-align:center}
+/* Latar section: coklat susu lembut */
+.bg-wave{background:linear-gradient(180deg,var(--milk) 0%,var(--milk-2) 50%,var(--milk) 100%)}
+.card{background:rgba(255,250,242,.65);border:1px solid rgba(166,124,82,.35);border-radius:1.25rem;padding:1.9rem 1.35rem;box-shadow:0 4px 18px rgba(166,124,82,.10)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+
+#cover{overflow:hidden;position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(ellipse at 50% 18%,#f5e9d8 0%,#ecd9c3 35%,#d6b89a 70%,#c9a882 100%);
+  transition:transform 1.2s cubic-bezier(.7,0,.2,1),opacity 1.2s}
+#cover.open{transform:translateY(-100%);opacity:.4;pointer-events:none}
+.waves{position:absolute;left:0;right:0;bottom:0;height:34vh;overflow:hidden;pointer-events:none}
+.waves svg{position:absolute;bottom:0;width:200%;animation:drift 14s linear infinite}
+.waves svg:nth-child(2){animation-duration:22s;animation-direction:reverse;opacity:.6}
+@keyframes drift{to{transform:translateX(-50%)}}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;border-radius:999px;background:var(--coffee);color:var(--white);font-weight:600;letter-spacing:.04em;border:0;cursor:pointer;transition:transform .2s,background .2s;box-shadow:0 4px 14px rgba(166,124,82,.3)}
+.btn:hover{transform:scale(1.04);background:var(--choco)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-offset:3px}
+#music{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:40;width:3rem;height:3rem;border-radius:50%;border:1px solid var(--coffee);background:rgba(245,233,216,.95);color:var(--coffee);display:none;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(166,124,82,.25)}
+#music.spin svg{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tm{min-width:3.6rem}
+
+/* Floral / Bunga section */
+.floral-corner{position:absolute;pointer-events:none;opacity:.4;z-index:1;color:var(--coffee)}
+.floral-tl{top:0;left:0;width:clamp(100px,28vw,180px);transform:rotate(0deg)}
+.floral-tr{top:0;right:0;width:clamp(100px,28vw,180px);transform:scaleX(-1)}
+.floral-bl{bottom:0;left:0;width:clamp(90px,24vw,150px);transform:scaleY(-1)}
+.floral-br{bottom:0;right:0;width:clamp(90px,24vw,150px);transform:scale(-1,-1)}
+.floral-divider{display:flex;justify-content:center;align-items:center;gap:.5rem;margin:1.4rem auto;color:var(--coffee);opacity:.95}
+.floral-divider svg{width:clamp(60px,18vw,110px);height:auto}
+.section-floral{position:relative;overflow:hidden}
+
+/* Nomor urut acara */
+.acara-num{position:absolute;top:.9rem;left:.9rem;width:1.6rem;height:1.6rem;border-radius:50%;
+  background:var(--coffee);color:var(--white);font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(166,124,82,.3)}
+
+/* Foto hero */
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block;border-radius:7.2rem 7.2rem .7rem .7rem}
+
+/* Responsif mobile */
+@media (max-width:480px){
+  .sec{padding:2.8rem 1.15rem}
+  .card{padding:1.5rem 1.1rem}
+  .hero-img{width:13rem !important;height:16.5rem !important}
+  #count .tm{min-width:3.1rem}
+  #count .tm .serif{font-size:1.5rem}
+  .sec p.serif{font-size:1.08rem;line-height:1.55}
+  .acara-num{width:1.4rem;height:1.4rem;font-size:.75rem;top:.75rem;left:.75rem}
+}
+
+@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.waves svg,#music.spin svg{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- SAMPUL -->
+<section id="cover" aria-label="Sampul undangan">
+  <svg class="cv-floral cv-floral-tl" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <path d="M20 20c50 15 75 50 65 90-20-20-45-28-70-20" stroke="currentColor" stroke-width="2"/>
+    <path d="M20 20c38 26 55 62 48 100-14-22-38-36-62-30" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+    <circle cx="85" cy="110" r="5" fill="currentColor"/>
+    <circle cx="60" cy="90" r="4" fill="currentColor"/>
+    <circle cx="105" cy="72" r="3.2" fill="currentColor"/>
+    <circle cx="42" cy="128" r="3.6" fill="currentColor"/>
+    <path d="M85 110c12-10 22-12 30-8-9 8-18 13-30 8z" fill="currentColor" opacity=".6"/>
+    <path d="M60 90c14-6 25-4 32 3-12 4-24 2-32-3z" fill="currentColor" opacity=".55"/>
+    <path d="M42 128c14-2 25 2 30 10-11 1-22-3-30-10z" fill="currentColor" opacity=".5"/>
+  </svg>
+  <svg class="cv-floral cv-floral-br" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <path d="M20 20c50 15 75 50 65 90-20-20-45-28-70-20" stroke="currentColor" stroke-width="2"/>
+    <path d="M20 20c38 26 55 62 48 100-14-22-38-36-62-30" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+    <circle cx="85" cy="110" r="5" fill="currentColor"/>
+    <circle cx="60" cy="90" r="4" fill="currentColor"/>
+    <circle cx="105" cy="72" r="3.2" fill="currentColor"/>
+    <path d="M85 110c12-10 22-12 30-8-9 8-18 13-30 8z" fill="currentColor" opacity=".6"/>
+    <path d="M60 90c14-6 25-4 32 3-12 4-24 2-32-3z" fill="currentColor" opacity=".55"/>
+  </svg>
+  <svg class="cv-floral cv-floral-tr" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <path d="M20 20c50 15 75 50 65 90-20-20-45-28-70-20" stroke="currentColor" stroke-width="2"/>
+    <circle cx="85" cy="110" r="5" fill="currentColor"/>
+    <circle cx="60" cy="90" r="4" fill="currentColor"/>
+    <path d="M85 110c12-10 22-12 30-8-9 8-18 13-30 8z" fill="currentColor" opacity=".6"/>
+  </svg>
+  <svg class="cv-floral cv-floral-bl" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <path d="M20 20c50 15 75 50 65 90-20-20-45-28-70-20" stroke="currentColor" stroke-width="2"/>
+    <circle cx="85" cy="110" r="5" fill="currentColor"/>
+    <circle cx="60" cy="90" r="4" fill="currentColor"/>
+    <path d="M85 110c12-10 22-12 30-8-9 8-18 13-30 8z" fill="currentColor" opacity=".6"/>
+  </svg>
+
+  <div class="cv-scroll"><div class="cv-in">
+    <h2 class="cv-title">Undangan</h2>
+    <div class="orn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>
+
+    <p dir="rtl" lang="ar" class="cv-bism">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْم</p>
+    <p class="cv-text">Dengan segala kerendahan hati, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan kami.</p>
+
+    <h1 class="cv-names">Aceng<i>&amp;</i>Neng Sofi</h1>
+
+    <p class="cv-label">Yang akan dilaksanakan pada:</p>
+    <p class="cv-date">22 / 12 / 2026</p>
+    <p class="cv-day">Selasa</p>
+
+    <p class="cv-text">Merupakan suatu kehormatan Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan do'a restu kepada kedua mempelai.</p>
+
+    <div class="cv-guest">Kepada Yth.<b>Bapak/Ibu/Saudara/i</b></div>
+    <button id="openBtn" class="btn relative z-10">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      Buka undangan
+    </button>
+  </div></div>
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" height="100%"><path fill="#d6b89a" fill-opacity=".5" d="M0 60c100-40 200 40 300 0s200-40 300 0 200 40 300 0 200-40 300 0v60H0z"/></svg>
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" height="75%"><path fill="#ecd9c3" d="M0 70c100-30 200 30 300 0s200-30 300 0 200 30 300 0 200-30 300 0v50H0z"/></svg>
+  </div>
+</section>
+
+<button id="music" aria-label="Putar atau jeda musik" title="Musik">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+</button>
+
+<main class="bg-wave">
+
+<!-- HERO -->
+<section class="section-floral" style="min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:4.5rem 1.5rem 2.5rem;max-width:34rem;margin:0 auto;text-align:center;position:relative">
+  <svg class="floral-corner floral-tl" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <path d="M10 10c40 10 60 40 55 70-15-15-35-20-55-15" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    <path d="M10 10c30 20 45 50 40 80-12-18-30-28-50-25" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/>
+    <circle cx="65" cy="80" r="4" fill="currentColor" opacity=".7"/>
+    <circle cx="45" cy="65" r="3" fill="currentColor" opacity=".6"/>
+    <circle cx="80" cy="55" r="2.5" fill="currentColor" opacity=".5"/>
+    <path d="M65 80c8-8 15-10 20-8-6 6-12 10-20 8z" fill="currentColor" opacity=".45"/>
+    <path d="M45 65c10-4 18-3 22 2-8 3-16 2-22-2z" fill="currentColor" opacity=".4"/>
+  </svg>
+  <svg class="floral-corner floral-tr" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <path d="M10 10c40 10 60 40 55 70-15-15-35-20-55-15" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    <path d="M10 10c30 20 45 50 40 80-12-18-30-28-50-25" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/>
+    <circle cx="65" cy="80" r="4" fill="currentColor" opacity=".7"/>
+    <circle cx="45" cy="65" r="3" fill="currentColor" opacity=".6"/>
+    <circle cx="80" cy="55" r="2.5" fill="currentColor" opacity=".5"/>
+    <path d="M65 80c8-8 15-10 20-8-6 6-12 10-20 8z" fill="currentColor" opacity=".45"/>
+    <path d="M45 65c10-4 18-3 22 2-8 3-16 2-22-2z" fill="currentColor" opacity=".4"/>
+  </svg>
+
+  <div class="rv mx-auto hero-img" style="width:15rem;height:19rem;border-radius:7.5rem 7.5rem 1rem 1rem;overflow:hidden;border:2px solid var(--coffee);padding:.35rem;position:relative;z-index:2;background:rgba(255,250,242,.6)">
+    <img src="sampul.jpeg" alt="Foto Aceng SR dan Neng Sofi" style="border-radius:7.2rem 7.2rem .7rem .7rem" onerror="this.src='https://picsum.photos/seed/acengsofi/600/750'">
+  </div>
+
+  <h2 class="names names-lg mt-8 rv">Aceng SR<span class="amp">&amp;</span>Neng Sofi</h2>
+  <p class="serif text-xl mt-3 rv" style="color:var(--soft)">Selasa, 22 Desember 2026<br>13 Rajab 1448 H</p>
+  <div id="count" class="flex justify-center gap-3 mt-8 rv"></div>
+
+  <svg class="floral-corner floral-bl" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <path d="M10 10c40 10 60 40 55 70-15-15-35-20-55-15" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    <path d="M10 10c30 20 45 50 40 80-12-18-30-28-50-25" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/>
+    <circle cx="65" cy="80" r="4" fill="currentColor" opacity=".7"/>
+    <circle cx="45" cy="65" r="3" fill="currentColor" opacity=".6"/>
+    <path d="M65 80c8-8 15-10 20-8-6 6-12 10-20 8z" fill="currentColor" opacity=".45"/>
+  </svg>
+  <svg class="floral-corner floral-br" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <path d="M10 10c40 10 60 40 55 70-15-15-35-20-55-15" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    <path d="M10 10c30 20 45 50 40 80-12-18-30-28-50-25" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/>
+    <circle cx="65" cy="80" r="4" fill="currentColor" opacity=".7"/>
+    <circle cx="45" cy="65" r="3" fill="currentColor" opacity=".6"/>
+    <path d="M65 80c8-8 15-10 20-8-6 6-12 10-20 8z" fill="currentColor" opacity=".45"/>
+  </svg>
+</section>
+
+<!-- SAMBUTAN -->
+<section class="sec section-floral">
+  <svg class="floral-corner floral-tl" viewBox="0 0 200 200" fill="none" aria-hidden="true" style="opacity:.25">
+    <path d="M10 10c40 10 60 40 55 70-15-15-35-20-55-15" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    <circle cx="65" cy="80" r="4" fill="currentColor" opacity=".7"/>
+  </svg>
+  <div class="card rv" style="position:relative;z-index:1">
+    <div class="floral-divider" aria-hidden="true">
+      <svg viewBox="0 0 120 24" fill="none"><path d="M60 2c-8 10-20 12-30 6 10 12 22 14 30 16 8-2 20-4 30-16-10 6-22 4-30-6z" fill="currentColor" opacity=".75"/><circle cx="60" cy="12" r="2.5" fill="currentColor"/></svg>
+    </div>
+    <p class="script-title">Assalamu'alaikum Wr. Wb.</p>
+    <p class="serif text-lg leading-relaxed mt-5">
+      Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada pernikahan kami.
+    </p>
+    <div class="mt-7 grid gap-6">
+      <div>
+        <h3 class="names names-md">Aceng SR</h3>
+        <p class="mt-2 opacity-85">Putra dari Bapak Saepudin<br>dan Ibu Yayah</p>
+      </div>
+      <p class="script-title script-title-sm">dengan</p>
+      <div>
+        <h3 class="names names-md">Neng Sofi</h3>
+        <p class="mt-2 opacity-85">Putri dari Bapak H. Hapid<br>dan Ibu Hj. Siti Uning Fatimah</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOA -->
+<section class="sec section-floral">
+  <div class="rv" style="position:relative;z-index:1">
+    <div class="floral-divider" aria-hidden="true">
+      <svg viewBox="0 0 120 24" fill="none"><path d="M60 2c-8 10-20 12-30 6 10 12 22 14 30 16 8-2 20-4 30-16-10 6-22 4-30-6z" fill="currentColor" opacity=".75"/><circle cx="60" cy="12" r="2.5" fill="currentColor"/></svg>
+    </div>
+    <p class="script-title">Doa &amp; Ayat</p>
+    <p dir="rtl" lang="ar" class="mt-6 text-2xl leading-loose" style="font-family:'Amiri','Traditional Arabic',serif">
+      وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+    </p>
+    <p class="serif italic text-lg leading-relaxed mt-6">
+      Di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan untukmu dari jenismu sendiri agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antara kamu rasa kasih dan sayang.
+    </p>
+    <p class="mt-3 text-sm" style="color:var(--soft)">QS. Ar-Rum: 21</p>
+    <div class="card mt-9 text-left">
+      <p class="serif text-base leading-relaxed">
+        Ya Allah, berkahilah pernikahan kami. Satukan hati kami dalam cinta yang karena-Mu, jadikan rumah tangga kami penuh sakinah, mawaddah, dan rahmah. Kumpulkan kami dalam kebaikan, dan jauhkan kami dari perselisihan. Aamiin.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ACARA -->
+<section class="sec section-floral">
+  <div class="floral-divider rv" aria-hidden="true">
+    <svg viewBox="0 0 120 24" fill="none"><path d="M60 2c-8 10-20 12-30 6 10 12 22 14 30 16 8-2 20-4 30-16-10 6-22 4-30-6z" fill="currentColor" opacity=".75"/><circle cx="60" cy="12" r="2.5" fill="currentColor"/></svg>
+  </div>
+  <p class="script-title rv">Waktu &amp; Tempat</p>
+
+  <div class="grid gap-5 mt-7">
+    <article class="card rv" style="position:relative">
+      <span class="acara-num">1</span>
+      <h3 class="serif text-3xl">Akad Nikah</h3>
+      <p class="mt-3 text-lg">Selasa, 22 Desember 2026</p>
+      <p style="color:var(--soft)">13 Rajab 1448 H</p>
+      <p class="text-lg mt-2" style="color:var(--soft)">Pukul 08.00 WIB – selesai</p>
+      <p class="text-sm mt-3" style="color:var(--soft);opacity:.85">Prosesi akad ijab qabul kedua mempelai.</p>
+    </article>
+
+    <article class="card rv" style="position:relative">
+      <span class="acara-num">2</span>
+      <h3 class="serif text-3xl">Resepsi</h3>
+      <p class="mt-3 text-lg">Selasa, 22 Desember 2026</p>
+      <p style="color:var(--soft)">13 Rajab 1448 H</p>
+      <p class="text-lg mt-2" style="color:var(--soft)">Pukul 11.00 WIB – selesai</p>
+      <p class="text-sm mt-3" style="color:var(--soft);opacity:.85">Ramah tamah dan santap bersama para tamu undangan.</p>
+    </article>
+
+    <article class="card rv" style="position:relative">
+      <span class="acara-num">3</span>
+      <h3 class="serif text-3xl">Hiburan Gambus</h3>
+      <p class="mt-3 text-lg">Selasa, 22 Desember 2026</p>
+      <p style="color:var(--soft)">13 Rajab 1448 H</p>
+      <p class="text-lg mt-2" style="color:var(--soft)">Pukul 18.30 WIB – selesai</p>
+      <p class="text-sm mt-3" style="color:var(--soft);opacity:.85">Pertunjukan musik gambus untuk memeriahkan acara pernikahan.</p>
+    </article>
+
+    <article class="card rv" style="position:relative">
+      <span class="acara-num">4</span>
+      <h3 class="serif text-3xl">Pengajian Malam</h3>
+      <p class="mt-3 text-lg">Selasa, 22 Desember 2026</p>
+      <p style="color:var(--soft)">13 Rajab 1448 H</p>
+      <p class="text-lg mt-2" style="color:var(--soft)">Pukul 20.00 WIB – selesai</p>
+      <p class="text-sm mt-3" style="color:var(--soft);opacity:.85">Tausiyah dan doa bersama untuk kelancaran pernikahan.</p>
+    </article>
+
+    <article class="card rv">
+      <h3 class="serif text-2xl">Lokasi Acara</h3>
+      <p class="mt-3 leading-relaxed">Jl. Cirarahan, Desa Sirnajaya, RT/RW 05/05,<br>Kampung Baru, Kecamatan Cisurupan,<br>Kabupaten Garut</p>
+      <p class="text-sm mt-2" style="color:var(--soft);opacity:.85">Seluruh rangkaian acara dilaksanakan di lokasi yang sama.</p>
+      <iframe src="https://www.google.com/maps/embed?pb=!4v1782914457643!6m8!1m7!1suafbVRoCr5ClKc2ylGwE5Q!2m2!1d-7.297142159617783!2d107.7855136624124!3f320.707486582972!4f-11.311293151870544!5f0.7820865974627469" title="Peta lokasi acara" class="w-full mt-5" style="height:220px;border:0;border-radius:1rem" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="btn mt-5" href="https://www.google.com/maps/search/?api=1&query=-7.297142,107.785513" target="_blank" rel="noopener">Buka di Google Maps</a>
+    </article>
+  </div>
+</section>
+
+<!-- TURUT MENGUNDANG -->
+<section class="sec section-floral">
+  <div class="card rv" style="position:relative;z-index:1">
+    <div class="floral-divider" aria-hidden="true">
+      <svg viewBox="0 0 120 24" fill="none"><path d="M60 2c-8 10-20 12-30 6 10 12 22 14 30 16 8-2 20-4 30-16-10 6-22 4-30-6z" fill="currentColor" opacity=".75"/><circle cx="60" cy="12" r="2.5" fill="currentColor"/></svg>
+    </div>
+    <p class="script-title">Turut Mengundang</p>
+    <p class="serif text-2xl mt-4">Keluarga besar dari kedua mempelai</p>
+  </div>
+</section>
+
+<!-- PENUTUP -->
+<section class="sec pb-20">
+  <div class="rv">
+    <div class="floral-divider" aria-hidden="true">
+      <svg viewBox="0 0 120 24" fill="none"><path d="M60 2c-8 10-20 12-30 6 10 12 22 14 30 16 8-2 20-4 30-16-10 6-22 4-30-6z" fill="currentColor" opacity=".75"/><circle cx="60" cy="12" r="2.5" fill="currentColor"/></svg>
+    </div>
+    <p class="serif text-lg leading-relaxed">Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+    <p class="script-title mt-7">Wassalamu'alaikum Wr. Wb.</p>
+    <h2 class="names names-lg mt-8">Aceng SR<span class="amp">&amp;</span>Neng Sofi</h2>
+    <p class="mt-10 text-sm opacity-70">Keluarga besar kedua mempelai</p>
+  </div>
+</section>
+</main>
+
+<script>
+const CFG = { tanggal: '2026-12-22T08:00:00+07:00' };
+
+const cnt=document.getElementById('count');
+function tick(){
+  let d=Math.max(0,new Date(CFG.tanggal)-Date.now())/1000;
+  const v=[['Hari',Math.floor(d/86400)],['Jam',Math.floor(d%86400/3600)],['Menit',Math.floor(d%3600/60)],['Detik',Math.floor(d%60)]];
+  cnt.innerHTML=v.map(([l,n])=>`<div class="tm card" style="padding:.7rem .4rem"><div class="serif text-3xl">${String(n).padStart(2,'0')}</div><div class="text-xs" style="color:var(--soft)">${l}</div></div>`).join('');
+}
+tick();setInterval(tick,1000);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const MUSIK_URL='';
+let ctx,playing=false,timer,step=0,audio;
+const mBtn=document.getElementById('music');
+const notes=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23];
+function note(f,t,dur){
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dur+.05);
+}
+function startMusic(){
+  if(MUSIK_URL){audio=audio||Object.assign(new Audio(MUSIK_URL),{loop:true});audio.play().catch(()=>{});}
+  else{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
+    timer=setInterval(()=>{const t=ctx.currentTime+.05,f=notes[step%notes.length];note(f,t,2.2);if(step%6===0)note(f/2,t,3.5);step++},550);
+  }
+  playing=true;mBtn.classList.add('spin');
+}
+function stopMusic(){if(audio)audio.pause();clearInterval(timer);playing=false;mBtn.classList.remove('spin')}
+mBtn.onclick=()=>playing?stopMusic():startMusic();
+
+document.getElementById('openBtn').onclick=()=>{
+  document.getElementById('cover').classList.add('open');
+  document.body.style.overflow='';document.documentElement.style.overflow='';mBtn.style.display='flex';
+  try{startMusic()}catch(e){}
+  setTimeout(()=>{window.scrollTo(0,0);try{confetti({particleCount:90,spread:80,origin:{y:.7},colors:['#d6b89a','#f5e9d8','#a67c52','#fffaf2']})}catch(e){}},500);
+};
+document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden';
+</script>
+</body>
+</html>
