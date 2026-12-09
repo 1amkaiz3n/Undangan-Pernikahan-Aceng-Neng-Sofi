@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Undangan Pernikahan Aceng SR &amp; Neng Sofi</title>
+<title>Undangan Pernikahan Siti Sofiah &amp; Aceng</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,14 +32,27 @@ body{margin:0;background:var(--milk);color:var(--choco-text);font-family:'Jost',
 .names-md{font-size:clamp(2.6rem,11vw,3.4rem)}
 .amp{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;color:var(--coffee);font-size:clamp(2rem,9vw,3rem);line-height:1;display:block;margin:.15rem 0}
 
-/* Teks script responsif */
-.script-title{font-family:'Great Vibes','Snell Roundhand',cursive;font-weight:400;line-height:1.25;color:var(--coffee);
-  font-size:clamp(1.9rem,7.5vw,3.25rem);letter-spacing:.01em;white-space:nowrap;max-width:100%;display:block;
-  text-align:center;overflow:hidden;text-overflow:ellipsis}
-.script-title-sm{font-size:clamp(1.75rem,6.5vw,2.75rem)}
+/* ====== TEKS SCRIPT RESPONSIF (SUDAH DIPERBAIKI) ====== */
+/* Tidak pakai nowrap + ellipsis lagi, jadi teks salam panjang tetap utuh */
+.script-title{
+  font-family:'Great Vibes','Snell Roundhand',cursive;
+  font-weight:400;
+  line-height:1.3;
+  color:var(--coffee);
+  font-size:clamp(1.6rem,6vw,3rem);
+  letter-spacing:.01em;
+  display:block;
+  text-align:center;
+  white-space:normal;        /* boleh turun baris */
+  overflow-wrap:break-word;  /* kata panjang tidak meluber */
+  word-break:normal;
+  max-width:100%;
+  padding:0 .25rem;
+}
+.script-title-sm{font-size:clamp(1.4rem,5.2vw,2.4rem)}
 @media (max-width:380px){
-  .script-title{font-size:clamp(1.6rem,7vw,2.2rem)}
-  .script-title-sm{font-size:clamp(1.5rem,6.2vw,1.9rem)}
+  .script-title{font-size:clamp(1.35rem,5.8vw,1.9rem)}
+  .script-title-sm{font-size:clamp(1.2rem,5vw,1.65rem)}
 }
 
 /* ====== SAMPUL ====== */
@@ -174,7 +187,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
     <p dir="rtl" lang="ar" class="cv-bism">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْم</p>
     <p class="cv-text">Dengan segala kerendahan hati, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan kami.</p>
 
-    <h1 class="cv-names">Aceng<i>&amp;</i>Neng Sofi</h1>
+    <h1 class="cv-names">Neng Sofi<i>&amp;</i>Aceng</h1>
 
     <p class="cv-label">Yang akan dilaksanakan pada:</p>
     <p class="cv-date">22 / 12 / 2026</p>
@@ -222,10 +235,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
   </svg>
 
   <div class="rv mx-auto hero-img" style="width:15rem;height:19rem;border-radius:7.5rem 7.5rem 1rem 1rem;overflow:hidden;border:2px solid var(--coffee);padding:.35rem;position:relative;z-index:2;background:rgba(255,250,242,.6)">
-    <img src="sampul.jpeg" alt="Foto Aceng SR dan Neng Sofi" style="border-radius:7.2rem 7.2rem .7rem .7rem" onerror="this.src='https://picsum.photos/seed/acengsofi/600/750'">
+    <img src="sampul.jpeg" alt="Foto Aceng SR dan Siti Sofiah" style="border-radius:7.2rem 7.2rem .7rem .7rem" onerror="this.src='https://picsum.photos/seed/acengsofi/600/750'">
   </div>
 
-  <h2 class="names names-lg mt-8 rv">Aceng SR<span class="amp">&amp;</span>Neng Sofi</h2>
+  <h2 class="names names-lg mt-8 rv">Siti Sofiah<span class="amp">&amp;</span>Aceng SR</h2>
   <p class="serif text-xl mt-3 rv" style="color:var(--soft)">Selasa, 22 Desember 2026<br>13 Rajab 1448 H</p>
   <div id="count" class="flex justify-center gap-3 mt-8 rv"></div>
 
@@ -255,19 +268,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
     <div class="floral-divider" aria-hidden="true">
       <svg viewBox="0 0 120 24" fill="none"><path d="M60 2c-8 10-20 12-30 6 10 12 22 14 30 16 8-2 20-4 30-16-10 6-22 4-30-6z" fill="currentColor" opacity=".75"/><circle cx="60" cy="12" r="2.5" fill="currentColor"/></svg>
     </div>
-    <p class="script-title">Assalamu'alaikum Wr. Wb.</p>
+    <!-- DIPERBAIKI: class script-title-sm + &nbsp; agar "Wr. Wb." tidak terpotong -->
+    <p class="script-title script-title-sm">Assalamu'alaikum Wr.&nbsp;Wb.</p>
     <p class="serif text-lg leading-relaxed mt-5">
       Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada pernikahan kami.
     </p>
     <div class="mt-7 grid gap-6">
       <div>
-        <h3 class="names names-md">Aceng SR</h3>
-        <p class="mt-2 opacity-85">Putra dari Bapak Saepudin<br>dan Ibu Yayah</p>
+        <h3 class="names names-md">Siti Sofiah</h3>
+        <p class="mt-2 opacity-85">Putri Bungsu dari Bapak H. Hapid<br>dan Ibu Hj. Siti Uning Fatimah</p>
       </div>
       <p class="script-title script-title-sm">dengan</p>
       <div>
-        <h3 class="names names-md">Neng Sofi</h3>
-        <p class="mt-2 opacity-85">Putri dari Bapak H. Hapid<br>dan Ibu Hj. Siti Uning Fatimah</p>
+        <h3 class="names names-md">Aceng SR</h3>
+        <p class="mt-2 opacity-85">Putra kedua dari Bapak Saepudin<br>dan Ibu Yayah</p>
       </div>
     </div>
   </div>
@@ -314,29 +328,50 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
 
     <article class="card rv" style="position:relative">
       <span class="acara-num">2</span>
-      <h3 class="serif text-3xl">Resepsi</h3>
+      <h3 class="serif text-3xl">Resepsi &amp; Gambus</h3>
       <p class="mt-3 text-lg">Selasa, 22 Desember 2026</p>
       <p style="color:var(--soft)">13 Rajab 1448 H</p>
       <p class="text-lg mt-2" style="color:var(--soft)">Pukul 11.00 WIB – selesai</p>
-      <p class="text-sm mt-3" style="color:var(--soft);opacity:.85">Ramah tamah dan santap bersama para tamu undangan.</p>
+      <p class="text-sm mt-3" style="color:var(--soft);opacity:.85">Ramah tamah, santap bersama para tamu undangan, serta pertunjukan musik gambus untuk memeriahkan acara pernikahan.</p>
     </article>
+
 
     <article class="card rv" style="position:relative">
       <span class="acara-num">3</span>
-      <h3 class="serif text-3xl">Hiburan Gambus</h3>
-      <p class="mt-3 text-lg">Selasa, 22 Desember 2026</p>
-      <p style="color:var(--soft)">13 Rajab 1448 H</p>
-      <p class="text-lg mt-2" style="color:var(--soft)">Pukul 18.30 WIB – selesai</p>
-      <p class="text-sm mt-3" style="color:var(--soft);opacity:.85">Pertunjukan musik gambus untuk memeriahkan acara pernikahan.</p>
-    </article>
-
-    <article class="card rv" style="position:relative">
-      <span class="acara-num">4</span>
       <h3 class="serif text-3xl">Pengajian Malam</h3>
       <p class="mt-3 text-lg">Selasa, 22 Desember 2026</p>
       <p style="color:var(--soft)">13 Rajab 1448 H</p>
-      <p class="text-lg mt-2" style="color:var(--soft)">Pukul 20.00 WIB – selesai</p>
+      <p class="text-lg mt-2" style="color:var(--soft)">Pukul 19.30 WIB – selesai</p>
       <p class="text-sm mt-3" style="color:var(--soft);opacity:.85">Tausiyah dan doa bersama untuk kelancaran pernikahan.</p>
+
+      <!-- Susunan Acara Pengajian (no wrap) -->
+      <div class="mt-5 pt-4 text-left" style="border-top:1px solid rgba(166,124,82,.35);overflow-x:auto;-webkit-overflow-scrolling:touch">
+        <p class="serif text-lg mb-3" style="color:var(--choco-text);white-space:nowrap">Susunan Acara</p>
+        <table style="width:100%;border-collapse:collapse;white-space:nowrap;font-size:.95rem">
+          <tbody>
+            <tr>
+              <td style="color:var(--coffee);font-weight:600;padding:.35rem .75rem .35rem 0;vertical-align:top">Pembukaan &amp; Hadroh</td>
+              <td style="color:var(--soft);padding:.35rem 0;vertical-align:top">: Ustadz Habib</td>
+            </tr>
+            <tr>
+              <td style="color:var(--coffee);font-weight:600;padding:.35rem .75rem .35rem 0;vertical-align:top">MC</td>
+              <td style="color:var(--soft);padding:.35rem 0;vertical-align:top">: Ustadz Adid</td>
+            </tr>
+            <tr>
+              <td style="color:var(--coffee);font-weight:600;padding:.35rem .75rem .35rem 0;vertical-align:top">Qori</td>
+              <td style="color:var(--soft);padding:.35rem 0;vertical-align:top">: Ustadz Yadi Nurjaman</td>
+            </tr>
+            <tr>
+              <td style="color:var(--coffee);font-weight:600;padding:.35rem .75rem .35rem 0;vertical-align:top">Mubaligh</td>
+              <td style="color:var(--soft);padding:.35rem 0;vertical-align:top">: A. Mufti Muhtadin S.Ag.</td>
+            </tr>
+            <tr>
+              <td style="color:var(--coffee);font-weight:600;padding:.35rem .75rem .35rem 0;vertical-align:top">Doa</td>
+              <td style="color:var(--soft);padding:.35rem 0;vertical-align:top">: KH. Ayi Rahmat</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </article>
 
     <article class="card rv">
@@ -367,8 +402,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
       <svg viewBox="0 0 120 24" fill="none"><path d="M60 2c-8 10-20 12-30 6 10 12 22 14 30 16 8-2 20-4 30-16-10 6-22 4-30-6z" fill="currentColor" opacity=".75"/><circle cx="60" cy="12" r="2.5" fill="currentColor"/></svg>
     </div>
     <p class="serif text-lg leading-relaxed">Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-    <p class="script-title mt-7">Wassalamu'alaikum Wr. Wb.</p>
-    <h2 class="names names-lg mt-8">Aceng SR<span class="amp">&amp;</span>Neng Sofi</h2>
+    <!-- DIPERBAIKI: class script-title-sm + &nbsp; agar "Wr. Wb." tidak terpotong -->
+    <p class="script-title script-title-sm mt-7">Wassalamu'alaikum Wr.&nbsp;Wb.</p>
+    <h2 class="names names-lg mt-8">Siti Sofiah<span class="amp">&amp;</span>Aceng SR</h2>
     <p class="mt-10 text-sm opacity-70">Keluarga besar kedua mempelai</p>
   </div>
 </section>
