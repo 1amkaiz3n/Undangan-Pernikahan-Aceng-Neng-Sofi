@@ -12,14 +12,14 @@
 <style>
 /* ====== TEMA COKLAT SUSU (TERANG & LEMBUT) ====== */
 :root{
-  --milk:#f5e9d8;        /* coklat susu terang / krem */
-  --milk-2:#ecd9c3;      /* krem sedikit gelap */
-  --latte:#d6b89a;       /* latte / caramel muda */
-  --coffee:#a67c52;      /* cokelat kopi susu */
-  --choco:#6b4a2e;       /* cokelat susu (sedang, bukan gelap) */
-  --choco-text:#4a3422;  /* cokelat tua untuk teks */
-  --soft:#5a4230;        /* teks sekunder */
-  --white:#fffaf2;       /* putih susu */
+  --milk:#f5e9d8;
+  --milk-2:#ecd9c3;
+  --latte:#d6b89a;
+  --coffee:#a67c52;
+  --choco:#6b4a2e;
+  --choco-text:#4a3422;
+  --soft:#5a4230;
+  --white:#fffaf2;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{max-width:100%;overflow-x:hidden}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -32,8 +32,6 @@ body{margin:0;background:var(--milk);color:var(--choco-text);font-family:'Jost',
 .names-md{font-size:clamp(2.6rem,11vw,3.4rem)}
 .amp{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;color:var(--coffee);font-size:clamp(2rem,9vw,3rem);line-height:1;display:block;margin:.15rem 0}
 
-/* ====== TEKS SCRIPT RESPONSIF (SUDAH DIPERBAIKI) ====== */
-/* Tidak pakai nowrap + ellipsis lagi, jadi teks salam panjang tetap utuh */
 .script-title{
   font-family:'Great Vibes','Snell Roundhand',cursive;
   font-weight:400;
@@ -43,8 +41,8 @@ body{margin:0;background:var(--milk);color:var(--choco-text);font-family:'Jost',
   letter-spacing:.01em;
   display:block;
   text-align:center;
-  white-space:normal;        /* boleh turun baris */
-  overflow-wrap:break-word;  /* kata panjang tidak meluber */
+  white-space:normal;
+  overflow-wrap:break-word;
   word-break:normal;
   max-width:100%;
   padding:0 .25rem;
@@ -64,8 +62,34 @@ body{margin:0;background:var(--milk);color:var(--choco-text);font-family:'Jost',
 .cv-bism{font-family:'Amiri','Traditional Arabic',serif;font-size:calc(var(--u)*6.5);line-height:1.6;color:var(--choco-text)}
 .cv-text{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:calc(var(--u)*3.35);line-height:1.55;color:var(--soft);
   width:100%;max-width:100%;text-wrap:balance;letter-spacing:.005em}
-.cv-names{font-family:'Great Vibes','Snell Roundhand',cursive;font-weight:400;font-size:calc(var(--u)*13);line-height:1.2;color:var(--choco-text);white-space:nowrap;text-shadow:0 2px 18px rgba(166,124,82,.3)}
-.cv-names i{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:.5em;color:var(--coffee);padding:0 .18em;vertical-align:.12em}
+.cv-names{
+  font-family:'Great Vibes','Snell Roundhand',cursive;
+  font-weight:400;
+  font-size:calc(var(--u)*13);
+  line-height:1.1;
+  color:var(--choco-text);
+  text-shadow:0 2px 18px rgba(166,124,82,.3);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:calc(var(--u)*.4);
+}
+.cv-names .cv-name-line{
+  display:block;
+  white-space:nowrap;
+  line-height:1.15;
+}
+.cv-names .cv-amp{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:.42em;
+  color:var(--coffee);
+  line-height:1;
+  display:block;
+  margin:calc(var(--u)*.2) 0;
+}
 .cv-label{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:calc(var(--u)*4.2);color:var(--soft);line-height:1.3}
 .cv-date{font-family:'Cinzel',Georgia,serif;font-weight:500;font-size:calc(var(--u)*5.6);letter-spacing:.12em;color:var(--choco-text);padding:calc(var(--u)*1.6) calc(var(--u)*4);border-top:1px solid var(--coffee);border-bottom:1px solid var(--coffee);line-height:1.2;white-space:nowrap}
 .cv-day{font-family:'Cinzel',Georgia,serif;font-weight:500;font-size:calc(var(--u)*4);letter-spacing:.35em;margin-right:-.35em;text-transform:uppercase;color:var(--coffee);line-height:1.2}
@@ -77,7 +101,6 @@ body{margin:0;background:var(--milk);color:var(--choco-text);font-family:'Jost',
 #cover .orn:before,#cover .orn:after{width:calc(var(--u)*10)}
 #cover .orn svg{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4)}
 
-/* Aksen bunga di sampul */
 .cv-floral{position:absolute;pointer-events:none;z-index:0;color:var(--coffee);opacity:.18}
 .cv-floral-tl{top:-6%;left:-8%;width:min(55vw,340px);height:auto}
 .cv-floral-br{bottom:-6%;right:-8%;width:min(55vw,340px);height:auto;transform:rotate(180deg)}
@@ -89,7 +112,6 @@ body{margin:0;background:var(--milk);color:var(--choco-text);font-family:'Jost',
 .orn:after{transform:scaleX(-1)}
 
 .sec{padding:3.5rem 1.5rem;max-width:34rem;margin:0 auto;text-align:center}
-/* Latar section: coklat susu lembut */
 .bg-wave{background:linear-gradient(180deg,var(--milk) 0%,var(--milk-2) 50%,var(--milk) 100%)}
 .card{background:rgba(255,250,242,.65);border:1px solid rgba(166,124,82,.35);border-radius:1.25rem;padding:1.9rem 1.35rem;box-shadow:0 4px 18px rgba(166,124,82,.10)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
@@ -111,7 +133,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
 @keyframes spin{to{transform:rotate(360deg)}}
 .tm{min-width:3.6rem}
 
-/* Floral / Bunga section */
 .floral-corner{position:absolute;pointer-events:none;opacity:.4;z-index:1;color:var(--coffee)}
 .floral-tl{top:0;left:0;width:clamp(100px,28vw,180px);transform:rotate(0deg)}
 .floral-tr{top:0;right:0;width:clamp(100px,28vw,180px);transform:scaleX(-1)}
@@ -121,15 +142,117 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
 .floral-divider svg{width:clamp(60px,18vw,110px);height:auto}
 .section-floral{position:relative;overflow:hidden}
 
-/* Nomor urut acara */
 .acara-num{position:absolute;top:.9rem;left:.9rem;width:1.6rem;height:1.6rem;border-radius:50%;
   background:var(--coffee);color:var(--white);font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:.85rem;
   display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(166,124,82,.3)}
 
-/* Foto hero */
 .hero-img img{width:100%;height:100%;object-fit:cover;display:block;border-radius:7.2rem 7.2rem .7rem .7rem}
 
-/* Responsif mobile */
+/* ====== FORM UCAPAN RESPONSIVE ====== */
+.form-ucapan{padding:1.5rem 1.1rem !important}
+.form-ucapan label{font-size:.82rem;letter-spacing:.02em;margin-bottom:.35rem;display:block}
+.form-ucapan input,
+.form-ucapan textarea{
+  width:100%;
+  font-size:.92rem;
+  padding:.7rem .9rem;
+  border-radius:.85rem;
+  border:1px solid rgba(166,124,82,.45);
+  background:rgba(255,250,242,.95);
+  color:var(--choco-text);
+  font-family:'Jost',system-ui,sans-serif;
+  line-height:1.5;
+  transition:border-color .2s, box-shadow .2s;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.form-ucapan input:focus,
+.form-ucapan textarea:focus{
+  outline:none;
+  border-color:var(--coffee);
+  box-shadow:0 0 0 3px rgba(166,124,82,.15);
+}
+.form-ucapan input::placeholder,
+.form-ucapan textarea::placeholder{
+  color:rgba(90,66,48,.45);
+  font-size:.88rem;
+}
+.form-ucapan textarea{
+  resize:vertical;
+  min-height:6rem;
+  max-height:12rem;
+}
+.form-ucapan .btn-wa{
+  width:100%;
+  justify-content:center;
+  font-size:.92rem;
+  padding:.8rem 1rem;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.form-ucapan .btn-wa svg{flex-shrink:0}
+.form-ucapan .hint{
+  font-size:.72rem;
+  margin-top:.7rem;
+  text-align:center;
+  color:var(--soft);
+  opacity:.75;
+  line-height:1.4;
+}
+
+/* Tombol Google Maps responsif */
+.btn-maps{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  padding:.8rem 1.4rem;
+  border-radius:999px;
+  background:var(--coffee);
+  color:var(--white);
+  font-weight:600;
+  font-size:.92rem;
+  letter-spacing:.02em;
+  border:0;
+  cursor:pointer;
+  transition:transform .2s,background .2s;
+  box-shadow:0 4px 14px rgba(166,124,82,.3);
+  text-decoration:none;
+  max-width:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.btn-maps:hover{transform:scale(1.04);background:var(--choco)}
+.btn-maps svg{flex-shrink:0;width:18px;height:18px}
+
+/* Susunan acara list responsif */
+.susunan-list{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.susunan-list li{
+  display:grid;
+  grid-template-columns:minmax(0,auto) minmax(0,1fr);
+  column-gap:.75rem;
+  align-items:baseline;
+  padding:.6rem 0;
+  border-bottom:1px dashed rgba(166,124,82,.3);
+}
+.susunan-list li:last-child{border-bottom:0}
+.susunan-list .label{
+  color:var(--coffee);
+  font-weight:600;
+  font-size:.85rem;
+  line-height:1.45;
+  white-space:nowrap;
+}
+.susunan-list .value{
+  color:var(--soft);
+  font-size:.85rem;
+  line-height:1.45;
+  text-align:right;
+  overflow-wrap:break-word;
+}
+
 @media (max-width:480px){
   .sec{padding:2.8rem 1.15rem}
   .card{padding:1.5rem 1.1rem}
@@ -138,6 +261,28 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
   #count .tm .serif{font-size:1.5rem}
   .sec p.serif{font-size:1.08rem;line-height:1.55}
   .acara-num{width:1.4rem;height:1.4rem;font-size:.75rem;top:.75rem;left:.75rem}
+
+  .form-ucapan{padding:1.25rem .9rem !important}
+  .form-ucapan input,
+  .form-ucapan textarea{font-size:.9rem;padding:.65rem .8rem}
+  .form-ucapan .btn-wa{font-size:.88rem;padding:.75rem .8rem}
+  .form-ucapan .btn-wa span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn-maps{font-size:.88rem;padding:.75rem 1rem;width:100%}
+
+  .susunan-list .label{font-size:.8rem}
+  .susunan-list .value{font-size:.8rem}
+  .susunan-list li{column-gap:.5rem}
+}
+
+@media (max-width:360px){
+  .form-ucapan{padding:1.1rem .75rem !important}
+  .form-ucapan input,
+  .form-ucapan textarea{font-size:.86rem;padding:.6rem .7rem}
+  .form-ucapan .btn-wa{font-size:.82rem;padding:.7rem .6rem;gap:.35rem}
+  .form-ucapan .btn-wa svg{width:15px;height:15px}
+  .btn-maps{font-size:.82rem;padding:.7rem .8rem;gap:.35rem}
+  .susunan-list .label{font-size:.76rem}
+  .susunan-list .value{font-size:.76rem}
 }
 
 @media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.waves svg,#music.spin svg{animation:none}html{scroll-behavior:auto}}
@@ -187,7 +332,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
     <p dir="rtl" lang="ar" class="cv-bism">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْم</p>
     <p class="cv-text">Dengan segala kerendahan hati, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan kami.</p>
 
-    <h1 class="cv-names">Neng Sofi<i>&amp;</i>Aceng</h1>
+    <h1 class="cv-names">
+      <span class="cv-name-line">Neng Sofi</span>
+      <i class="cv-amp">&amp;</i>
+      <span class="cv-name-line">Aceng</span>
+    </h1>
 
     <p class="cv-label">Yang akan dilaksanakan pada:</p>
     <p class="cv-date">22 / 12 / 2026</p>
@@ -374,30 +523,26 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
       Susunan Acara
     </p>
   
-    <ul style="display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none">
-      <li style="display:flex;align-items:flex-start;gap:.55rem;min-width:0">
-        <span style="flex:0 0 auto;color:var(--coffee);font-weight:600;white-space:nowrap;font-size:.92rem;line-height:1.45">Pembukaan &amp; Hadroh</span>
-        <span style="flex:1 1 auto;min-width:0;color:var(--soft);font-size:.92rem;line-height:1.45;text-align:right">Ustadz Habib</span>
+    <ul class="susunan-list">
+      <li>
+        <span class="label">Pembukaan &amp; Hadroh</span>
+        <span class="value">Ustadz Habib</span>
       </li>
-  
-      <li style="display:flex;align-items:flex-start;gap:.55rem;min-width:0">
-        <span style="flex:0 0 auto;color:var(--coffee);font-weight:600;white-space:nowrap;font-size:.92rem;line-height:1.45">MC</span>
-        <span style="flex:1 1 auto;min-width:0;color:var(--soft);font-size:.92rem;line-height:1.45;text-align:right">Ustadz Adid</span>
+      <li>
+        <span class="label">MC</span>
+        <span class="value">Ustadz Adid</span>
       </li>
-  
-      <li style="display:flex;align-items:flex-start;gap:.55rem;min-width:0">
-        <span style="flex:0 0 auto;color:var(--coffee);font-weight:600;white-space:nowrap;font-size:.92rem;line-height:1.45">Qori</span>
-        <span style="flex:1 1 auto;min-width:0;color:var(--soft);font-size:.92rem;line-height:1.45;text-align:right">Ustadz Yadi Nurjaman</span>
+      <li>
+        <span class="label">Qori</span>
+        <span class="value">Ustadz Yadi Nurjaman</span>
       </li>
-  
-      <li style="display:flex;align-items:flex-start;gap:.55rem;min-width:0">
-        <span style="flex:0 0 auto;color:var(--coffee);font-weight:600;white-space:nowrap;font-size:.92rem;line-height:1.45">Mubaligh</span>
-        <span style="flex:1 1 auto;min-width:0;color:var(--soft);font-size:.92rem;line-height:1.45;text-align:right">A. Mufti Muhtadin S.Ag.</span>
+      <li>
+        <span class="label">Mubaligh</span>
+        <span class="value">A. Mufti Muhtadin S.A.G</span>
       </li>
-  
-      <li style="display:flex;align-items:flex-start;gap:.55rem;min-width:0">
-        <span style="flex:0 0 auto;color:var(--coffee);font-weight:600;white-space:nowrap;font-size:.92rem;line-height:1.45">Doa</span>
-        <span style="flex:1 1 auto;min-width:0;color:var(--soft);font-size:.92rem;line-height:1.45;text-align:right">KH. Ayi Rahmat</span>
+      <li>
+        <span class="label">Doa</span>
+        <span class="value">KH. Ayi Rahmat</span>
       </li>
     </ul>
   </div>
@@ -418,7 +563,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
 
   <iframe src="https://www.google.com/maps/embed?pb=!4v1782914457643!6m8!1m7!1suafbVRoCr5ClKc2ylGwE5Q!2m2!1d-7.297142159617783!2d107.7855136624124!3f320.707486582972!4f-11.311293151870544!5f0.7820865974627469" title="Peta lokasi acara" class="w-full mt-5" style="height:220px;border:0;border-radius:1rem" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
 
-  <a class="btn mt-5" href="https://www.google.com/maps/search/?api=1&query=-7.297142,107.785513" target="_blank" rel="noopener">Buka di Google Maps</a>
+  <a class="btn-maps mt-5" href="https://www.google.com/maps/search/?api=1&query=-7.297142,107.785513" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+    Buka di Google Maps
+  </a>
 </article>
   </div>
 </section>
@@ -434,6 +582,33 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
   </div>
 </section>
 
+<!-- UCAPAN & DOA (Kirim ke WhatsApp) -->
+<section class="sec section-floral">
+  <div class="rv" style="position:relative;z-index:1">
+    <div class="floral-divider" aria-hidden="true">
+      <svg viewBox="0 0 120 24" fill="none"><path d="M60 2c-8 10-20 12-30 6 10 12 22 14 30 16 8-2 20-4 30-16-10 6-22 4-30-6z" fill="currentColor" opacity=".75"/><circle cx="60" cy="12" r="2.5" fill="currentColor"/></svg>
+    </div>
+    <p class="script-title">Ucapan &amp; Doa</p>
+    <p class="serif text-lg leading-relaxed mt-4" style="color:var(--soft)">
+      Kirimkan ucapan dan doa terbaik Anda untuk kedua mempelai melalui WhatsApp.
+    </p>
+
+    <form id="wishForm" class="card form-ucapan mt-7 text-left">
+      <label for="wishName">Nama Anda</label>
+      <input id="wishName" type="text" required maxlength="60" placeholder="Contoh: Budi Santoso" autocomplete="name" inputmode="text">
+
+      <label for="wishMsg" style="margin-top:.9rem">Ucapan &amp; Doa</label>
+      <textarea id="wishMsg" required maxlength="400" rows="4" placeholder="Tulis ucapan dan doa terbaik Anda..." autocomplete="off"></textarea>
+
+      <button type="submit" class="btn btn-wa mt-4">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5 3 10.5l6.5 2.5L12 20l2.5-6.5L20.5 3.5z"/></svg>
+        <span>Kirim via WhatsApp</span>
+      </button>
+      <p class="hint">Pesan akan dibuka di WhatsApp Anda.</p>
+    </form>
+  </div>
+</section>
+
 <!-- PENUTUP -->
 <section class="sec pb-20">
   <div class="rv">
@@ -441,7 +616,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coffee);outline-off
       <svg viewBox="0 0 120 24" fill="none"><path d="M60 2c-8 10-20 12-30 6 10 12 22 14 30 16 8-2 20-4 30-16-10 6-22 4-30-6z" fill="currentColor" opacity=".75"/><circle cx="60" cy="12" r="2.5" fill="currentColor"/></svg>
     </div>
     <p class="serif text-lg leading-relaxed">Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-    <!-- DIPERBAIKI: class script-title-sm + &nbsp; agar "Wr. Wb." tidak terpotong -->
     <p class="script-title script-title-sm mt-7">Wassalamu'alaikum Wr.&nbsp;Wb.</p>
     <h2 class="names names-lg mt-8">Siti Sofiah<span class="amp">&amp;</span>Aceng SR</h2>
     <p class="mt-10 text-sm opacity-70">Keluarga besar kedua mempelai</p>
@@ -492,5 +666,26 @@ document.getElementById('openBtn').onclick=()=>{
 };
 document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden';
 </script>
+
+<script>
+  /* ====== KIRIM UCAPAN KE WHATSAPP ====== */
+const WA_NUMBER = '6281319527799';
+
+document.getElementById('wishForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const nama  = document.getElementById('wishName').value.trim();
+  const pesan = document.getElementById('wishMsg').value.trim();
+
+  if(!nama || !pesan){ alert('Mohon isi nama dan ucapan.'); return; }
+  if(nama.length < 3){ alert('Nama minimal 3 karakter.'); return; }
+
+  const text = `Assalamu'alaikum, saya ${nama}.\n\n${pesan}\n\n— Ucapan untuk pernikahan Siti Sofiah & Aceng`;
+  const url  = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+  window.location.href = url;
+});
+</script>
+
 </body>
 </html>
